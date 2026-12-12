@@ -85,7 +85,8 @@
         <h1>${esc(SITE.name)}</h1>
         <p>${esc(SITE.tagline)}</p>
       </section>
-      ${list.length ? `<div class="grid">${cards}</div>` : `<p class="empty">No courses match “${esc(query)}”.</p>`}`;
+      ${list.length ? `<div class="grid">${cards}</div>`
+        : `<p class="empty">${q ? `No courses match “${esc(query)}”.` : "No courses yet. Check back soon!"}</p>`}`;
   }
 
   function renderCourse(course, idx) {

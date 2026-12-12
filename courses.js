@@ -4,9 +4,10 @@
   ============================================================
 
   How to add a course:
-    1. Copy one whole course block below (from { to },).
+    1. Copy the example course block at the bottom (from { to },).
     2. Paste it inside the list, before the final  ];
-    3. Change the title, description and lessons.
+       and delete the // at the start of each pasted line.
+    3. Change the id, title, description and lessons.
     4. For each lesson, give a title and paste a YouTube link.
 
   Any normal YouTube link works, for example:
@@ -26,18 +27,6 @@ const SITE = {
 };
 
 const COURSES = [
-  {
-    id: "web-basics",
-    title: "Web Development Basics",
-    description: "Start building websites with HTML, CSS and JavaScript. (Sample course: replace with your own.)",
-    category: "Programming",
-    lessons: [
-      { title: "Full stack web development for beginners", video: "https://www.youtube.com/watch?v=nu_pCVPKzTk" },
-      { title: "Workshop introduction: HTML, CSS, JS", video: "https://www.youtube.com/watch?v=hkEmXLuxS2M" },
-      { title: "Responsive web design", video: "https://www.youtube.com/watch?v=YNcncncRl7I" },
-    ],
-  },
-
   // Copy this block to start a new course:
   // {
   //   id: "my-course",
