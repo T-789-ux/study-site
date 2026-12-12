@@ -191,13 +191,25 @@
     app.querySelector(".lessons a.active")?.scrollIntoView({ block: "nearest" });
   }
 
+  // Subject menu at the top of every page
+  function renderNav(current) {
+    const nav = document.getElementById("subject-nav");
+    const items = [["All", "./", !current]].concat(
+      [...subjects().keys()].map((n) => [n, subjectLink(n), n === current]));
+    nav.innerHTML = items.map(([label, href, active]) =>
+      `<a href="${href}" class="${active ? "active" : ""}" ${active ? 'aria-current="page"' : ""}>${esc(label)}</a>`
+    ).join("");
+    nav.querySelector(".active")?.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+
   function route() {
     const params = new URLSearchParams(location.search);
     const cid = params.get("course");
     const subject = params.get("subject");
+    const course = cid && COURSES.find((c) => c.id === cid);
+    renderNav(course ? subjectOf(course) : subject);
     search.style.display = cid || subject ? "none" : "";
     if (cid) {
-      const course = COURSES.find((c) => c.id === cid);
       if (!course) {
         app.innerHTML = `<a class="back" href="./">← All subjects</a><p class="empty">Course not found.</p>`;
         return;
