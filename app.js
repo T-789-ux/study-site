@@ -90,13 +90,11 @@
 
   function subjectCard(name, courses) {
     const lessons = courses.reduce((n, c) => n + (c.lessons || []).length, 0);
-    const titles = courses.slice(0, 3).map((c) => esc(c.title)).join(" · ");
     return `
       <a class="card subject" href="${subjectLink(name)}">
         <div class="card-body">
           <div class="subject-initial" aria-hidden="true">${esc(name.charAt(0).toUpperCase())}</div>
           <h2>${esc(name)}</h2>
-          <p>${titles}${courses.length > 3 ? " …" : ""}</p>
           <div class="meta">${courses.length} course${courses.length === 1 ? "" : "s"} · ${lessons} lesson${lessons === 1 ? "" : "s"}</div>
         </div>
       </a>`;
