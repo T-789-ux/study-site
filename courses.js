@@ -43,13 +43,33 @@ const COURSES = [
     ],
   },
   {
+    id: "biology-basics",
+    title: "Biology Basics",
+    description: "Where life came from and how cells work.",
+    category: "Biology",
+    lessons: [
+      { title: "How did life begin?", video: "https://www.youtube.com/watch?v=qDzsNq_LokE" },
+      { title: "A tour of the cell", video: "https://www.youtube.com/watch?v=jsDxw63QqK0" },
+      { title: "Mitosis and the cell cycle", video: "https://www.youtube.com/watch?v=skPOXcVvS5c" },
+    ],
+  },
+  {
     id: "physics-motion",
-    title: "Physics: Motion",
+    title: "Motion and Kinematics",
     description: "How things move: position, velocity and acceleration.",
-    category: "Science",
+    category: "Physics",
     lessons: [
       { title: "Motion in a straight line", video: "https://www.youtube.com/watch?v=ZM8ECpBuQYE" },
       { title: "Kinematics basics", video: "https://www.youtube.com/watch?v=9BCNWoaaZ5I" },
+    ],
+  },
+  {
+    id: "chemistry-atoms",
+    title: "Atoms and the Nucleus",
+    description: "Start chemistry with what everything is made of.",
+    category: "Chemistry",
+    lessons: [
+      { title: "The nucleus", video: "https://www.youtube.com/watch?v=FSyAehMdpyI" },
     ],
   },
   {
