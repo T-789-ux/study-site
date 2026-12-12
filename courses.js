@@ -18,6 +18,8 @@
   Tips:
     - Keep the quote marks " " around every text.
     - Put a comma , after each lesson and each course block.
+    - "category" is the subject. Courses with the same category are grouped
+      together on the home page (spell it the same way each time).
     - "id" must be unique, short, with no spaces (it appears in the page link).
 */
 

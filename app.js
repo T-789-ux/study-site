@@ -55,44 +55,94 @@
   }
 
   // ---------- views ----------
+  const OTHER = "Other";
+  const subjectOf = (c) => (c.category || "").trim() || OTHER;
+  const subjectLink = (name) => `?subject=${encodeURIComponent(name)}`;
+
+  // Subjects in the order they first appear in courses.js
+  function subjects() {
+    const map = new Map();
+    COURSES.forEach((c) => {
+      const s = subjectOf(c);
+      if (!map.has(s)) map.set(s, []);
+      map.get(s).push(c);
+    });
+    return map;
+  }
+
+  function courseCard(c) {
+    const total = (c.lessons || []).length;
+    const done = doneSet(c.id).size;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    const img = thumb(c.lessons?.[0]?.video);
+    return `
+      <a class="card" href="?course=${encodeURIComponent(c.id)}">
+        ${img ? `<img src="${img}" alt="" loading="lazy">` : ""}
+        <div class="card-body">
+          <span class="tag">${esc(subjectOf(c))}</span>
+          <h2>${esc(c.title)}</h2>
+          <p>${esc(c.description)}</p>
+          <div class="meta">${total} lesson${total === 1 ? "" : "s"}${done ? ` · ${done} done` : ""}</div>
+          ${done ? `<div class="progress" aria-label="${pct}% complete"><span style="width:${pct}%"></span></div>` : ""}
+        </div>
+      </a>`;
+  }
+
+  function subjectCard(name, courses) {
+    const lessons = courses.reduce((n, c) => n + (c.lessons || []).length, 0);
+    const titles = courses.slice(0, 3).map((c) => esc(c.title)).join(" · ");
+    return `
+      <a class="card subject" href="${subjectLink(name)}">
+        <div class="card-body">
+          <div class="subject-initial" aria-hidden="true">${esc(name.charAt(0).toUpperCase())}</div>
+          <h2>${esc(name)}</h2>
+          <p>${titles}${courses.length > 3 ? " …" : ""}</p>
+          <div class="meta">${courses.length} course${courses.length === 1 ? "" : "s"} · ${lessons} lesson${lessons === 1 ? "" : "s"}</div>
+        </div>
+      </a>`;
+  }
+
+  function hero(title, sub) {
+    return `<section class="hero"><h1>${esc(title)}</h1>${sub ? `<p>${esc(sub)}</p>` : ""}</section>`;
+  }
+
   function renderHome(query) {
     const q = (query || "").toLowerCase().trim();
-    const list = COURSES.filter((c) =>
-      !q || [c.title, c.description, c.category].join(" ").toLowerCase().includes(q)
-    );
     document.title = SITE.name;
 
-    const cards = list.map((c) => {
-      const total = (c.lessons || []).length;
-      const done = doneSet(c.id).size;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-      const img = thumb(c.lessons?.[0]?.video);
-      return `
-        <a class="card" href="?course=${encodeURIComponent(c.id)}">
-          ${img ? `<img src="${img}" alt="" loading="lazy">` : ""}
-          <div class="card-body">
-            ${c.category ? `<span class="tag">${esc(c.category)}</span>` : ""}
-            <h2>${esc(c.title)}</h2>
-            <p>${esc(c.description)}</p>
-            <div class="meta">${total} lesson${total === 1 ? "" : "s"}${done ? ` · ${done} done` : ""}</div>
-            ${done ? `<div class="progress" aria-label="${pct}% complete"><span style="width:${pct}%"></span></div>` : ""}
-          </div>
-        </a>`;
-    }).join("");
+    // While searching, show matching courses from every subject
+    if (q) {
+      const list = COURSES.filter((c) =>
+        [c.title, c.description, subjectOf(c)].join(" ").toLowerCase().includes(q));
+      app.innerHTML = hero(SITE.name, SITE.tagline) + (list.length
+        ? `<h2 class="section-title">Results</h2><div class="grid">${list.map(courseCard).join("")}</div>`
+        : `<p class="empty">No courses match “${esc(query)}”.</p>`);
+      return;
+    }
 
+    const subs = subjects();
+    app.innerHTML = hero(SITE.name, SITE.tagline) + (subs.size
+      ? `<h2 class="section-title">Subjects</h2><div class="grid">${[...subs].map(([n, cs]) => subjectCard(n, cs)).join("")}</div>`
+      : `<p class="empty">No courses yet. Check back soon!</p>`);
+  }
+
+  function renderSubject(name) {
+    const courses = subjects().get(name);
+    document.title = `${name} · ${SITE.name}`;
+    if (!courses) {
+      app.innerHTML = `<a class="back" href="./">← All subjects</a><p class="empty">Subject not found.</p>`;
+      return;
+    }
     app.innerHTML = `
-      <section class="hero">
-        <h1>${esc(SITE.name)}</h1>
-        <p>${esc(SITE.tagline)}</p>
-      </section>
-      ${list.length ? `<div class="grid">${cards}</div>`
-        : `<p class="empty">${q ? `No courses match “${esc(query)}”.` : "No courses yet. Check back soon!"}</p>`}`;
+      <a class="back" href="./">← All subjects</a>
+      ${hero(name, `${courses.length} course${courses.length === 1 ? "" : "s"}`)}
+      <div class="grid">${courses.map(courseCard).join("")}</div>`;
   }
 
   function renderCourse(course, idx) {
     const lessons = course.lessons || [];
     if (!lessons.length) {
-      app.innerHTML = `<a class="back" href="./">← All courses</a><p class="empty">This course has no lessons yet.</p>`;
+      app.innerHTML = `<a class="back" href="${subjectLink(subjectOf(course))}">← ${esc(subjectOf(course))}</a><p class="empty">This course has no lessons yet.</p>`;
       return;
     }
     idx = Math.min(Math.max(idx, 0), lessons.length - 1);
@@ -115,7 +165,7 @@
       </a></li>`).join("");
 
     app.innerHTML = `
-      <a class="back" href="./">← All courses</a>
+      <a class="back" href="${subjectLink(subjectOf(course))}">← ${esc(subjectOf(course))}</a>
       <div class="course-layout">
         <section>
           <div class="player">${player}</div>
@@ -144,14 +194,17 @@
   function route() {
     const params = new URLSearchParams(location.search);
     const cid = params.get("course");
-    search.parentElement.querySelector(".search").style.display = cid ? "none" : "";
+    const subject = params.get("subject");
+    search.style.display = cid || subject ? "none" : "";
     if (cid) {
       const course = COURSES.find((c) => c.id === cid);
       if (!course) {
-        app.innerHTML = `<a class="back" href="./">← All courses</a><p class="empty">Course not found.</p>`;
+        app.innerHTML = `<a class="back" href="./">← All subjects</a><p class="empty">Course not found.</p>`;
         return;
       }
       renderCourse(course, (parseInt(params.get("lesson"), 10) || 1) - 1);
+    } else if (subject) {
+      renderSubject(subject);
     } else {
       renderHome(search.value);
     }
