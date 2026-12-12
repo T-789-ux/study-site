@@ -27,6 +27,40 @@ const SITE = {
 };
 
 const COURSES = [
+  // ---- Dummy courses (delete or replace these with your own) ----
+  {
+    id: "fractions",
+    title: "Fractions from Zero",
+    description: "Understand what fractions are and how to work with them.",
+    category: "Math",
+    lessons: [
+      { title: "Intro to fractions", video: "https://www.youtube.com/watch?v=7Y2UC95U1ls" },
+      { title: "Equivalent fractions", video: "https://www.youtube.com/watch?v=U2ovEuEUxXQ" },
+      { title: "Proper and improper fractions", video: "https://www.youtube.com/watch?v=2h8XiqSnzaU" },
+      { title: "Adding and subtracting fractions", video: "https://www.youtube.com/watch?v=52ZlXsFJULI" },
+    ],
+  },
+  {
+    id: "physics-motion",
+    title: "Physics: Motion",
+    description: "How things move: position, velocity and acceleration.",
+    category: "Science",
+    lessons: [
+      { title: "Motion in a straight line", video: "https://www.youtube.com/watch?v=ZM8ECpBuQYE" },
+      { title: "Kinematics basics", video: "https://www.youtube.com/watch?v=9BCNWoaaZ5I" },
+    ],
+  },
+  {
+    id: "world-history",
+    title: "World History Highlights",
+    description: "Big turning points that shaped the modern world.",
+    category: "History",
+    lessons: [
+      { title: "The Agricultural Revolution", video: "https://www.youtube.com/watch?v=Yocja_N5s1I" },
+      { title: "How World War I started", video: "https://www.youtube.com/watch?v=Cd2ch4XV84s" },
+    ],
+  },
+
   // Copy this block to start a new course:
   // {
   //   id: "my-course",
