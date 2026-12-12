@@ -111,7 +111,7 @@
 
     const items = lessons.map((l, i) => `
       <li><a href="${link(i)}" class="${i === idx ? "active" : ""} ${done.has(i) ? "completed" : ""}" ${i === idx ? 'aria-current="true"' : ""}>
-        <span class="num">${done.has(i) ? "✓" : i + 1}</span><span>${esc(l.title)}</span>
+        <span class="num">${done.has(i) ? "✓" : String(i + 1).padStart(2, "0")}</span><span>${esc(l.title)}</span>
       </a></li>`).join("");
 
     app.innerHTML = `
