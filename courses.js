@@ -25,7 +25,7 @@
 
 const SITE = {
   name: "StudyHub",
-  tagline: "Free video courses. No sign-up, just learn.",
+  tagline: "Feel free to study.",
 };
 
 const COURSES = [
