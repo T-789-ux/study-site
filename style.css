@@ -1,4 +1,4 @@
-/* StudyHub — minimal modern dark theme */
+/* BStudy — minimal modern dark theme */
 :root {
   --bg: #0a0b0f;
   --surface: #121419;
@@ -47,10 +47,7 @@ a { color: var(--accent); }
   text-decoration: none; color: var(--text); margin-right: auto;
   display: inline-flex; align-items: center; gap: 10px;
 }
-.brand::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 10px var(--accent);
-}
+.brand img { display: block; width: 28px; height: 28px; }
 
 .search {
   flex: 1 1 200px; max-width: 300px;

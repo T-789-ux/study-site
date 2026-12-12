@@ -24,7 +24,7 @@
 */
 
 const SITE = {
-  name: "StudyHub",
+  name: "BStudy",
   tagline: "Feel free to study.",
 };
 
