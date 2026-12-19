@@ -1,4 +1,4 @@
-/* SMAS — minimal modern dark theme */
+/* SMA Study — minimal modern dark theme */
 :root {
   --bg: #0a0b0f;
   --surface: #121419;
@@ -47,7 +47,8 @@ a { color: var(--accent); }
   text-decoration: none; color: var(--text); margin-right: auto;
   display: inline-flex; align-items: center; gap: 10px;
 }
-.brand img { display: block; width: 28px; height: 28px; }
+.brand img { display: block; height: 30px; width: auto; }
+.brand span { font-weight: 500; color: var(--muted); font-size: 1.15rem; }
 
 .search {
   flex: 1 1 200px; max-width: 300px;
