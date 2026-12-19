@@ -1,4 +1,4 @@
-# BStudy
+# SMAS
 
 A free study website with video courses from YouTube. No login, no server, works on phones, tablets and computers.
 

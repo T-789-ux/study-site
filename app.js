@@ -1,4 +1,4 @@
-// BStudy app. You don't need to edit this file — add courses in courses.js.
+// SMAS app. You don't need to edit this file — add courses in courses.js.
 (function () {
   "use strict";
 

@@ -24,7 +24,7 @@
 */
 
 const SITE = {
-  name: "BStudy",
+  name: "SMAS",
   tagline: "Feel free to study.",
 };
 
